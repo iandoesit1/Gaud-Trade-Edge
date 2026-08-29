@@ -41,28 +41,54 @@ future version has tick-level path data to support them honestly.
 
 ## Navigation
 
-1. **Dashboard** — Net P&L, gross profit/loss, win rate, profit factor,
-   expectancy, avg/largest winner & loser, max drawdown, avg & median
-   holding time, win/loss streaks, long vs. short P&L, best/worst day,
-   equity curve, drawdown curve, daily P&L, P&L by instrument/direction/
-   weekday/hour, win/loss distribution.
-2. **Trades** — Full journal, every reconstructed trade, editable
-   Strategy / Setup / Notes / Initial risk (free text — no forced tag list).
-   Filter and export to CSV.
-3. **Find My Edge** — Single-factor scorecard (instrument, direction, day,
-   hour, holding-time bucket) and multi-factor interaction analysis
-   (instrument × direction, direction × hour, instrument × direction × day,
-   etc.), a 30-minute time-of-day chart, holding-time performance, and a
-   "What should I trade? / What should I avoid?" panel built only from
-   combinations with enough sample size.
-4. **Risk Manager** — Avg/largest winner & loser, drawdown, streaks, daily
-   P&L volatility, automatically generated risk observations (e.g. "your
-   average loser is 3.8x your average winner"), and suggested — not
-   enforced — guardrails derived from your own historical worst day and
-   worst streak.
-5. **Data** — Import log / data-quality report (rows in, records extracted,
-   duplicates skipped, unrecognized files), latest open-positions and
-   working-orders snapshots, and the raw trades/executions tables.
+The app opens on a deliberately simple **Overview** and gets more detailed
+the further you click — simple at first, powerful when explored.
+
+1. **Overview** — The main screen. Answers "how am I doing?" in one glance:
+   6 headline metrics (Net P&L, Win Rate, Profit Factor, Total Trades,
+   Expectancy, Max Drawdown), a compact performance summary (best/worst day,
+   avg P&L/day, avg winner/loser), the equity curve as the centerpiece
+   chart, a "What Your Data Is Telling You" insight panel (your edge /
+   your biggest leak, pulled straight from the existing recommendations
+   engine — nothing invented), and two buttons to jump straight into
+   Analytics or the Journal.
+2. **Journal** — Full trade journal, every reconstructed trade, editable
+   Strategy / Setup / Notes / Initial risk (free text — no forced tag list,
+   R-multiple appears automatically once you enter a risk amount). Filter
+   and export to CSV. Instructions are tucked into a collapsed expander so
+   they don't get in the way.
+3. **Analytics** — Everything from the old Dashboard and Find My Edge,
+   reorganized into sub-tabs so nothing is lost, just no longer all shown
+   at once:
+   - **Performance** — gross profit/loss, streaks, equity curve, drawdown
+     curve, daily P&L, win/loss distribution.
+   - **Time Analysis** — P&L by hour/weekday, 30-minute time buckets,
+     holding-time performance.
+   - **Instrument Analysis** — P&L and full stats by instrument.
+   - **Direction Analysis** — long vs. short P&L, win rate, trade count.
+   - **Edge Discovery** — the "Find My Edge" scorecard (renamed "minimum
+     sample size" for clarity), interaction/combination analysis, a
+     Best Conditions / Conditions to Avoid panel, and the full
+     recommendations list. Same underlying algorithms, calmer presentation.
+4. **Risk** — A simple Risk Snapshot up top (avg/largest loss, max
+   drawdown, losing streak, profit factor), with avg/largest winner and
+   streak counts tucked into an "Additional risk statistics" expander,
+   followed by Risk Warnings and Suggested Guardrails — unchanged logic,
+   just reorganized to lead with the headline numbers.
+5. **Data** — Import log / data-quality report, open-positions and
+   working-orders snapshots, and the raw trades/executions tables — each
+   in its own collapsed expander so this page doesn't become a wall of
+   tables on first load (or on a phone screen).
+
+### Sidebar
+Import and Filters are now two clearly separated sections. Filters live
+inside a collapsed "Adjust filters" expander (instrument, direction,
+strategy, setup all still there, nothing removed) with a quick period
+selector — Today / This Week / This Month / All Time / Custom — that sits
+on top of the same date-range filtering logic; choosing "Custom" reveals
+the original date picker. A live "N trades selected" line always shows
+what the current filters resolve to, and a filter chip under the header
+(e.g. `All Time · 47 Trades · MNQ · Long`) reflects it on every page.
 
 ## Edge scoring — how "confidence" works
 
